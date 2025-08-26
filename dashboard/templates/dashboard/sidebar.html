@@ -1,0 +1,17 @@
+<aside class="sidebar">
+    <div class="sidebar-content">
+        <div class="nav-section">
+            <h3 class="section-title">General</h3>
+            <ul class="nav-list">
+                {% for link in nav_links %}
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-{{ link.icon }}"></i>
+                        <span>{{ link.name }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</aside>

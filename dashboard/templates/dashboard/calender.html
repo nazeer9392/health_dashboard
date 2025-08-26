@@ -1,0 +1,46 @@
+<div class="calendar-view">
+    <div class="calendar-header">
+        <h2 class="month-title">October 2021</h2>
+    </div>
+    
+    <div class="calendar-grid">
+        <div class="day-header">Sun</div>
+        <div class="day-header">Mon</div>
+        <div class="day-header">Tue</div>
+        <div class="day-header">Wed</div>
+        <div class="day-header">Thu</div>
+        <div class="day-header">Fri</div>
+        <div class="day-header">Sat</div>
+        
+        <!-- Empty cells for days before October 1 (Friday) -->
+        <div class="day-cell"></div>
+        <div class="day-cell"></div>
+        <div class="day-cell"></div>
+        <div class="day-cell"></div>
+        <div class="day-cell"></div>
+        
+        <!-- Days of October -->
+        {% for day in days_list %}
+        <div class="day-cell {% if day == '12' %}has-appointment{% endif %}">
+            {{ day }}
+            {% if day == '12' %}
+            <span class="appointment-time">09:00</span>
+            <span class="appointment-time">11:00</span>
+            <span class="appointment-time">13:00</span>
+            <span class="appointment-time">15:00</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="appointment-cards">
+        <div class="appointment-card">
+            <h3 class="card-title">Dentist</h3>
+            <p class="card-time">09:00 AM</p>
+        </div>
+        <div class="appointment-card">
+            <h3 class="card-title">Physiotherapy Appointment</h3>
+            <p class="card-time">11:00 AM</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="upcoming-schedule">
+    <h2 class="schedule-header">The Upcoming Schedule</h2>
+    
+    {% for day, appointments in appointments_by_day.items %}
+    <div class="day-section">
+        <h3 class="day-title">On {{ day }}</h3>
+        <div class="appointments-list">
+            {% for appointment in appointments %}
+            <div class="simple-appointment-card">
+                <div class="card-icon {{ appointment.type }}">
+                    <i class="bi 
+                        {% if appointment.type == 'heart' %}bi-heart
+                        {% elif appointment.type == 'eye' %}bi-eye
+                        {% elif appointment.type == 'brain' %}bi-activity
+                        {% else %}bi-activity
+                        {% endif %}"></i>
+                </div>
+                <div class="card-content">
+ <h3 class="card-title">{{ appointment.title }}</h3>
+                    <p class="card-time">{{ appointment.time }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>

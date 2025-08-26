@@ -1,0 +1,18 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8">
+            {% include 'dashboard/dashboard_overview.html' %}
+            {% include "dashboard/calender.html" %}
+            {% include 'dashboard/upcoming_schedule.html' %}
+        </div>
+        <div class="col-md-4">
+            {% include 'dashboard/activity_feed.html' %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

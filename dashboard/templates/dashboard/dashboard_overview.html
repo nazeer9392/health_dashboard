@@ -1,0 +1,46 @@
+
+{% load static %}
+{% block content %}
+<div class="dashboard-overview">
+    <div class="anatomy-section">
+        <h2 class="section-title">Anatomy</h2>
+        <div class="anatomy-image">
+            <div class="body-placeholder"></div>
+            <div class="status-indicator good" style="top: 50px; left: 50%;"></div>
+            <div class="status-indicator bad" style="top: 100px; left: 50%;"></div>
+            <div class="status-indicator good" style="top: 150px; left: 50%;"></div>
+            <div class="status-indicator good" style="bottom: 50px; left: 50%;"></div>
+        </div>
+        <div class="health-status-list">
+ {% for status in health_status %}
+            <div class="status-item" style="margin-bottom: 10px;">
+                <span class="status-dot" style="
+                    display: inline-block;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background-color: {% if status.status == 'good' %}#4CAF50{% else %}#F44336{% endif %};
+                    margin-right: 10px;
+                "></span>
+                {{ status.name }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+ <div class="health-status-cards">
+        {% for status in health_status %}
+            {% if status.name != "Healthy Heart" %}
+            <div class="status-card">
+                <div class="status-indicator-icon {% if status.status == 'good' %}good{% else %}bad{% endif %}">
+                    {% if status.status == 'good' %}✓{% else %}✗{% endif %}
+                </div>
+                <div class="status-info">
+                    <h3 class="status-name">{{ status.name }}</h3>
+                    <p class="status-date">{{ status.date }}</p>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}
